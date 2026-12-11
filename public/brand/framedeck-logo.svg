@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">FrameDeck 帧导台</title>
+  <desc id="desc">FrameDeck 帧导台的横版品牌组合。</desc>
+  <defs>
+    <linearGradient id="fd-gradient" x1="0" y1="64" x2="64" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#718BFF"/>
+      <stop offset="1" stop-color="#9A6BFF"/>
+    </linearGradient>
+    <radialGradient id="fd-bg" cx="20%" cy="50%" r="65%">
+      <stop offset="0" stop-color="#172044"/>
+      <stop offset=".55" stop-color="#0D1220"/>
+      <stop offset="1" stop-color="#0B0E14"/>
+    </radialGradient>
+    <mask id="fd-play">
+      <rect width="64" height="64" fill="#fff"/>
+      <path d="M31.5 23.6c0-1.1 1.2-1.8 2.2-1.2l10.7 6.9c.9.6.9 1.9 0 2.5l-10.7 6.9c-1 .6-2.2-.1-2.2-1.2z" fill="#000"/>
+    </mask>
+  </defs>
+
+  <rect width="1200" height="360" rx="28" fill="url(#fd-bg)"/>
+  <rect x=".75" y=".75" width="1198.5" height="358.5" rx="27.25" fill="none" stroke="#27324A" stroke-width="1.5"/>
+
+  <g transform="translate(96 94) scale(2.7)">
+    <rect width="64" height="64" rx="14" fill="#0B0E14"/>
+    <g opacity=".42" transform="rotate(-13 28 32)">
+      <rect x="7.5" y="13.5" width="35" height="38" rx="9" fill="none" stroke="url(#fd-gradient)" stroke-width="1.6"/>
+    </g>
+    <g opacity=".68" transform="rotate(-6 30 32)">
+      <rect x="13" y="11.5" width="36" height="40" rx="9" fill="none" stroke="url(#fd-gradient)" stroke-width="1.8"/>
+    </g>
+    <path d="M27 10.5h10.4C49 10.5 56.5 18.1 56.5 30S49 49.5 37.4 49.5H27c-1.2 0-2.1-.9-2.1-2.1V12.6c0-1.2.9-2.1 2.1-2.1Z" fill="url(#fd-gradient)" mask="url(#fd-play)"/>
+    <path d="M27 10.5h10.4C49 10.5 56.5 18.1 56.5 30S49 49.5 37.4 49.5H27c-1.2 0-2.1-.9-2.1-2.1V12.6c0-1.2.9-2.1 2.1-2.1Z" fill="none" stroke="#B9C6FF" stroke-opacity=".35" stroke-width=".8"/>
+    <path d="M15 54.2c9.2 2.8 22.9 2.5 33.6-1.6" fill="none" stroke="url(#fd-gradient)" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M15 54.2c9.2 2.8 22.9 2.5 33.6-1.6" fill="none" stroke="#B9C6FF" stroke-opacity=".22" stroke-width="1" stroke-linecap="round"/>
+  </g>
+
+  <line x1="292" y1="112" x2="292" y2="248" stroke="#2B3854" stroke-width="1.5"/>
+
+  <text x="336" y="188" fill="#F5F7FF" font-family="Segoe UI, Inter, system-ui, -apple-system, sans-serif" font-size="102" font-weight="650" letter-spacing="1.5">FrameDeck</text>
+  <text x="340" y="252" fill="#AFC0FF" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="34" font-weight="500" letter-spacing="10">帧导台</text>
+</svg>

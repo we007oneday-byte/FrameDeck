@@ -1,0 +1,94 @@
+/**
+ * FrameDeck 设计令牌 —— 唯一色彩/尺寸事实源
+ * 依据：FD-FE-001《前端设计系统与开发规范》V1.1 第 3 章
+ * 规则：页面与组件 CSS 只允许引用本文件中的变量，禁止写入裸十六进制色值或裸像素值。
+ */
+
+:root {
+  /* ---------- 色彩 · 背景与边框 ---------- */
+  --fd-bg-app: #0b0e14;
+  --fd-bg-sidebar: #10141c;
+  --fd-bg-panel: #151a23;
+  --fd-bg-surface: #1b2230;
+  --fd-bg-elevated: #222b3a;
+  --fd-border: #2b3545;
+  --fd-border-strong: #3a465a;
+
+  /* ---------- 色彩 · 文本 ---------- */
+  --fd-text-primary: #e8edf5;
+  --fd-text-secondary: #a6b0c0;
+  --fd-text-muted: #778397;
+
+  /* ---------- 色彩 · 品牌 ---------- */
+  --fd-brand: #718bff;
+  --fd-brand-hover: #859bff;
+  --fd-brand-pressed: #5d76e8;
+  --fd-brand-soft: rgba(113, 139, 255, 0.14);
+
+  /* ---------- 色彩 · 语义状态 ---------- */
+  --fd-success: #55b99a;
+  --fd-warning: #e2a45f;
+  --fd-danger: #e4777d;
+  --fd-info: #76a9dc;
+  --fd-success-soft: rgba(85, 185, 154, 0.14);
+  --fd-warning-soft: rgba(226, 164, 95, 0.14);
+  --fd-danger-soft: rgba(228, 119, 125, 0.14);
+  --fd-info-soft: rgba(118, 169, 220, 0.14);
+
+  /* ---------- 字体 ---------- */
+  --fd-font-ui:
+    "Segoe UI Variable", "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+  --fd-font-mono: "Cascadia Code", Consolas, "Courier New", monospace;
+
+  --fd-text-title: 24px;
+  --fd-text-section: 16px;
+  --fd-text-body: 13px;
+  --fd-text-aux: 12px;
+  --fd-text-micro: 11px;
+
+  /* ---------- 间距（4px 基础网格） ---------- */
+  --fd-space-1: 4px;
+  --fd-space-2: 8px;
+  --fd-space-3: 12px;
+  --fd-space-4: 16px;
+  --fd-space-5: 20px;
+  --fd-space-6: 24px;
+  --fd-space-8: 32px;
+  --fd-space-10: 40px;
+
+  /* ---------- 圆角 ---------- */
+  --fd-radius-sm: 4px;
+  --fd-radius-control: 6px;
+  --fd-radius-panel: 10px;
+  --fd-radius-lg: 14px;
+
+  /* ---------- 控件尺寸 ---------- */
+  --fd-control-sm: 28px;
+  --fd-control-md: 34px;
+  --fd-control-lg: 40px;
+
+  /* ---------- 图标尺寸 ---------- */
+  --fd-icon-sm: 16px;
+  --fd-icon-md: 18px;
+  --fd-icon-lg: 20px;
+
+  /* ---------- 动效 ---------- */
+  --fd-motion-fast: 120ms;
+  --fd-motion-base: 160ms;
+  --fd-motion-slow: 180ms;
+  --fd-ease-out: cubic-bezier(0.2, 0.8, 0.3, 1);
+
+  /* ---------- 阴影（仅浮层） ---------- */
+  --fd-shadow-overlay: 0 8px 24px rgba(0, 0, 0, 0.45);
+
+  /* ---------- 焦点环 ---------- */
+  --fd-focus-ring: 0 0 0 2px var(--fd-bg-app), 0 0 0 4px var(--fd-brand);
+
+  /* ---------- 布局骨架尺寸（FD-FE-001 4.1） ---------- */
+  --fd-sidebar-width: 224px;
+  --fd-sidebar-collapsed-width: 64px;
+  --fd-topbar-height: 52px;
+  --fd-workspace-bar-height: 48px;
+  --fd-inspector-width: 304px;
+  --fd-statusbar-height: 26px;
+}

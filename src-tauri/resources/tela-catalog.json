@@ -1,0 +1,503 @@
+{
+  "schema": 1,
+  "captured_at": "2026-12-10",
+  "engine": "Tela",
+  "engine_repo": "https://github.com/sfumato-ai/tela",
+  "notice": "Tela 只针对 MiniMax-H3 系列构建，因此本清单只收录官方文档点名的权重。角色为 video_vae / image_vae / audio_vae 的条目就是解码器，生成模型（DiT）必须配齐对应解码器才算可用。",
+  "sources": [
+    {
+      "label": "Tela README · Getting Started / Checkpoints 表",
+      "url": "https://github.com/sfumato-ai/tela/blob/main/README.md"
+    },
+    {
+      "label": "Tela CLI 文档 · 模型目录结构与下载清单",
+      "url": "https://github.com/sfumato-ai/tela/blob/main/docs/cli.md"
+    },
+    {
+      "label": "MiniMax-H3 模型卡 · H3-VisualVAE / H3-AudioVAE",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
+    },
+    {
+      "label": "Comfy-Org/MiniMax-H3 文件清单（实测核对）",
+      "url": "https://hf-mirror.com/api/models/Comfy-Org/MiniMax-H3?blobs=true"
+    }
+  ],
+  "stacks": [
+    {
+      "id": "video-int8",
+      "label": "视频生成 · 官方 INT8 全套",
+      "description": "Ref2VA/FL2VA 两个 DiT + Qwen3-VL 文本编码器 + 视频 VAE + 音频 VAE。约 72 GB，24 GB 显存可跑 3–5 秒片段。",
+      "items": [
+        "h3-ref2va-int8",
+        "h3-fl2va-int8",
+        "qwen3vl-32b-int8",
+        "h3-video-vae-int8",
+        "h3-audio-vae"
+      ]
+    },
+    {
+      "id": "video-lowvram",
+      "label": "视频生成 · 低显存 W4A8 全套",
+      "description": "12 GB 级显存的组合：INT4 DiT + INT4 文本编码器 + 同一套视频/音频 VAE。解码器与 INT8 栈完全通用。",
+      "items": [
+        "h3-ref2va-int4",
+        "h3-fl2va-int4",
+        "qwen3vl-32b-int4",
+        "h3-video-vae-int8",
+        "h3-audio-vae"
+      ]
+    },
+    {
+      "id": "image-int8",
+      "label": "图像生成 · 官方 INT8",
+      "description": "16.82 MP 图像 DiT + Qwen3-VL + 2D 图像 VAE（Ostris 优先）。图像走独立解码器，不能套用视频 VAE。",
+      "items": [
+        "h3-image-int8",
+        "qwen3vl-32b-int8",
+        "h3-image-vae-ostris"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "h3-ref2va-int8",
+      "role": "video_dit",
+      "label": "MiniMax-H3 Ref2VA（INT8，官方默认）",
+      "repo": "Comfy-Org/MiniMax-H3",
+      "precision": "int8",
+      "arch": "all",
+      "size_bytes": 20970379616,
+      "files": [
+        {
+          "remote": "diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+          "target": "diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors"
+        }
+      ],
+      "requires": ["text_encoder", "video_vae"],
+      "supports_audio": true,
+      "verified": true,
+      "note": "参考图/参考视频驱动的角色替换与 I2V 主模型。音频输出需要音频 VAE。",
+      "docs_url": "https://github.com/sfumato-ai/tela/blob/main/README.md"
+    },
+    {
+      "id": "h3-fl2va-int8",
+      "role": "video_dit",
+      "label": "MiniMax-H3 FL2VA（INT8，官方默认）",
+      "repo": "Comfy-Org/MiniMax-H3",
+      "precision": "int8",
+      "arch": "all",
+      "size_bytes": 20970379616,
+      "files": [
+        {
+          "remote": "diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+          "target": "diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors"
+        }
+      ],
+      "requires": ["text_encoder", "video_vae"],
+      "supports_audio": true,
+      "verified": true,
+      "note": "文生视频、首帧/尾帧（FL2VA/I2V/循环）与 Turbo LoRA 的基座。",
+      "docs_url": "https://github.com/sfumato-ai/tela/blob/main/README.md"
+    },
+    {
+      "id": "h3-ref2va-w6a8",
+      "role": "video_dit",
+      "label": "MiniMax-H3 Ref2VA（W6A8）",
+      "repo": "Comfy-Org/MiniMax-H3",
+      "precision": "w6a8",
+      "arch": "all",
+      "size_bytes": 15983746636,
+      "files": [
+        {
+          "remote": "diffusion_models/minimax_h3_ref2va_pruned_w6a8.safetensors",
+          "target": "diffusion_models/minimax_h3_ref2va_pruned_w6a8.safetensors"
+        }
+      ],
+      "requires": ["text_encoder", "video_vae"],
+      "supports_audio": true,
+      "verified": true,
+      "note": "介于 INT8 与 INT4 之间的体积/画质折中，官方仓库直接提供。",
+      "docs_url": "https://hf-mirror.com/Comfy-Org/MiniMax-H3"
+    },
+    {
+      "id": "h3-fl2va-w6a8",
+      "role": "video_dit",
+      "label": "MiniMax-H3 FL2VA（W6A8）",
+      "repo": "Comfy-Org/MiniMax-H3",
+      "precision": "w6a8",
+      "arch": "all",
+      "size_bytes": 15983746636,
+      "files": [
+        {
+          "remote": "diffusion_models/minimax_h3_fl2va_pruned_w6a8.safetensors",
+          "target": "diffusion_models/minimax_h3_fl2va_pruned_w6a8.safetensors"
+        }
+      ],
+      "requires": ["text_encoder", "video_vae"],
+      "supports_audio": true,
+      "verified": true,
+      "note": "FL2VA 的 W6A8 量化版，适合 16 GB 级显存。",
+      "docs_url": "https://hf-mirror.com/Comfy-Org/MiniMax-H3"
+    },
+    {
+      "id": "h3-ref2va-int4",
+      "role": "video_dit",
+      "label": "MiniMax-H3 Ref2VA（INT4 / W4A8）",
+      "repo": "sfumato-ai/MiniMax-H3-INT4",
+      "precision": "w4a8",
+      "arch": "all",
+      "size_bytes": 11770000000,
+      "files": [
+        {
+          "remote": "dit/minimax-h3-ref2va-int4.safetensors",
+          "target": "diffusion_models/minimax-h3-ref2va-int4.safetensors"
+        }
+      ],
+      "requires": ["text_encoder", "video_vae"],
+      "supports_audio": true,
+      "verified": false,
+      "note": "体积取自 Tela README Checkpoints 表；仓库为 sfumato-ai 官方 4-bit 发布。",
+      "docs_url": "https://hf-mirror.com/sfumato-ai/MiniMax-H3-INT4"
+    },
+    {
+      "id": "h3-fl2va-int4",
+      "role": "video_dit",
+      "label": "MiniMax-H3 FL2VA（INT4 / W4A8）",
+      "repo": "sfumato-ai/MiniMax-H3-INT4",
+      "precision": "w4a8",
+      "arch": "all",
+      "size_bytes": 11780000000,
+      "files": [
+        {
+          "remote": "dit/minimax-h3-fl2va-int4.safetensors",
+          "target": "diffusion_models/minimax-h3-fl2va-int4.safetensors"
+        }
+      ],
+      "requires": ["text_encoder", "video_vae"],
+      "supports_audio": true,
+      "verified": false,
+      "note": "视频/音频均衡量化的 FL2VA，24 GB 显存可 50/50 常驻到约 25 秒。",
+      "docs_url": "https://hf-mirror.com/sfumato-ai/MiniMax-H3-INT4"
+    },
+    {
+      "id": "h3-ref2va-nvfp4",
+      "role": "video_dit",
+      "label": "MiniMax-H3 Ref2VA（Blackwell NVFP4）",
+      "repo": "sfumato-ai/MiniMax-H3-NVFP4",
+      "precision": "nvfp4",
+      "arch": "sm_120",
+      "size_bytes": 12830000000,
+      "files": [
+        {
+          "remote": "dit/minimax-h3-ref2va-nvfp4.safetensors",
+          "target": "diffusion_models/minimax-h3-ref2va-nvfp4.safetensors"
+        }
+      ],
+      "requires": ["text_encoder", "video_vae"],
+      "supports_audio": true,
+      "verified": false,
+      "note": "仅 Blackwell（sm_120/sm_121）可用；其它架构装了也跑不起来。",
+      "docs_url": "https://hf-mirror.com/sfumato-ai/MiniMax-H3-NVFP4"
+    },
+    {
+      "id": "h3-fl2va-nvfp4",
+      "role": "video_dit",
+      "label": "MiniMax-H3 FL2VA（Blackwell NVFP4）",
+      "repo": "sfumato-ai/MiniMax-H3-NVFP4",
+      "precision": "nvfp4",
+      "arch": "sm_120",
+      "size_bytes": 12830000000,
+      "files": [
+        {
+          "remote": "dit/minimax-h3-fl2va-nvfp4.safetensors",
+          "target": "diffusion_models/minimax-h3-fl2va-nvfp4.safetensors"
+        }
+      ],
+      "requires": ["text_encoder", "video_vae"],
+      "supports_audio": true,
+      "verified": false,
+      "note": "Blackwell 专用；INT4 版在任意架构上都能用。",
+      "docs_url": "https://hf-mirror.com/sfumato-ai/MiniMax-H3-NVFP4"
+    },
+    {
+      "id": "h3-image-int8",
+      "role": "image_dit",
+      "label": "MiniMax-H3-Image（INT8，16.82 MP）",
+      "repo": "Comfy-Org/MiniMax-H3-Image",
+      "precision": "int8",
+      "arch": "all",
+      "size_bytes": 21000000000,
+      "files": [
+        {
+          "remote": "diffusion_models/minimax_h3_image_pruned_int8_convrot.safetensors",
+          "target": "diffusion_models/minimax_h3_image_pruned_int8_convrot.safetensors"
+        }
+      ],
+      "requires": ["text_encoder", "image_vae"],
+      "supports_audio": false,
+      "verified": false,
+      "note": "原生 16.82 MP 图像模型，必须配 2D 图像 VAE，不能使用视频 VAE 解码。",
+      "docs_url": "https://hf-mirror.com/Comfy-Org/MiniMax-H3-Image"
+    },
+    {
+      "id": "h3-image-int4",
+      "role": "image_dit",
+      "label": "MiniMax-H3-Image（INT4 / W4A8）",
+      "repo": "sfumato-ai/MiniMax-H3-INT4",
+      "precision": "w4a8",
+      "arch": "all",
+      "size_bytes": 11790000000,
+      "files": [
+        {
+          "remote": "dit/minimax-h3-image-int4.safetensors",
+          "target": "diffusion_models/minimax-h3-image-int4.safetensors"
+        }
+      ],
+      "requires": ["text_encoder", "image_vae"],
+      "supports_audio": false,
+      "verified": false,
+      "note": "13 GiB 显存可出的 4-bit 图像模型。",
+      "docs_url": "https://hf-mirror.com/sfumato-ai/MiniMax-H3-INT4"
+    },
+    {
+      "id": "qwen3vl-32b-int8",
+      "role": "text_encoder",
+      "label": "Qwen3-VL 32B 文本/视觉编码器（INT8）",
+      "repo": "Comfy-Org/MiniMax-H3",
+      "precision": "int8",
+      "arch": "all",
+      "size_bytes": 27141342152,
+      "files": [
+        {
+          "remote": "text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+          "target": "text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors"
+        }
+      ],
+      "requires": [],
+      "supports_audio": false,
+      "verified": true,
+      "note": "官方默认文本编码器；视频与图像模型共用。",
+      "docs_url": "https://hf-mirror.com/Comfy-Org/MiniMax-H3"
+    },
+    {
+      "id": "qwen3vl-32b-int4",
+      "role": "text_encoder",
+      "label": "Qwen3-VL 32B（W4A8，省内存）",
+      "repo": "sfumato-ai/MiniMax-H3-INT4",
+      "precision": "w4a8",
+      "arch": "all",
+      "size_bytes": 14730000000,
+      "files": [
+        {
+          "remote": "text_encoders/qwen3vl_32b_minimax_h3_int4.safetensors",
+          "target": "text_encoders/qwen3vl_32b_minimax_h3_int4.safetensors"
+        }
+      ],
+      "requires": [],
+      "supports_audio": false,
+      "verified": false,
+      "note": "14.73 GB，官方给出的低内存替代编码器。",
+      "docs_url": "https://hf-mirror.com/sfumato-ai/MiniMax-H3-INT4"
+    },
+    {
+      "id": "qwen3vl-32b-nvfp4",
+      "role": "text_encoder",
+      "label": "Qwen3-VL 32B（NVFP4-AWQ，Blackwell）",
+      "repo": "Comfy-Org/MiniMax-H3",
+      "precision": "nvfp4a8",
+      "arch": "sm_120",
+      "size_bytes": 15687142551,
+      "files": [
+        {
+          "remote": "text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+          "target": "text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"
+        }
+      ],
+      "requires": [],
+      "supports_audio": false,
+      "verified": true,
+      "note": "官方 NVFP4-AWQ 编码器，仅 Blackwell 架构。",
+      "docs_url": "https://hf-mirror.com/Comfy-Org/MiniMax-H3"
+    },
+    {
+      "id": "h3-video-vae-int8",
+      "role": "video_vae",
+      "label": "H3 视频解码器 VAE（INT8，含完整编码器）",
+      "repo": "Comfy-Org/MiniMax-H3",
+      "precision": "int8",
+      "arch": "all",
+      "size_bytes": 2811065184,
+      "files": [
+        {
+          "remote": "vae/minimax_h3_video_vae_int8_convrot.safetensors",
+          "target": "vae/minimax_h3_video_vae_int8_convrot.safetensors"
+        }
+      ],
+      "requires": [],
+      "supports_audio": false,
+      "verified": true,
+      "note": "2.4B ViT3D，官方说明它已内置完整 F16/F32 编码器，缺 FP16 文件时自动回退到它。",
+      "docs_url": "https://github.com/sfumato-ai/tela/blob/main/docs/cli.md"
+    },
+    {
+      "id": "h3-video-vae-fp16",
+      "role": "video_vae",
+      "label": "H3 视频解码器 VAE（FP16 编码器覆盖）",
+      "repo": "Comfy-Org/MiniMax-H3",
+      "precision": "fp16",
+      "arch": "all",
+      "size_bytes": 5207808496,
+      "files": [
+        {
+          "remote": "vae/minimax_h3_video_vae_fp16.safetensors",
+          "target": "vae/minimax_h3_video_vae_fp16.safetensors"
+        }
+      ],
+      "requires": [],
+      "supports_audio": false,
+      "verified": true,
+      "note": "可选，用来覆盖编码器精度；只装它是不能解码的。",
+      "docs_url": "https://github.com/sfumato-ai/tela/blob/main/docs/cli.md"
+    },
+    {
+      "id": "h3-audio-vae",
+      "role": "audio_vae",
+      "label": "H3 音频解码器 VAE（BigVGAN，FP32）",
+      "repo": "Comfy-Org/MiniMax-H3",
+      "precision": "fp32",
+      "arch": "all",
+      "size_bytes": 605254808,
+      "files": [
+        {
+          "remote": "vae/minimax_h3_audio_vae_fp32.safetensors",
+          "target": "vae/minimax_h3_audio_vae_fp32.safetensors"
+        }
+      ],
+      "requires": [],
+      "supports_audio": false,
+      "verified": true,
+      "note": "32 kHz 立体声，40 Hz latent。需要视频带声音时必须安装，否则只能出无声视频。",
+      "docs_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
+    },
+    {
+      "id": "h3-image-vae-ostris",
+      "role": "image_vae",
+      "label": "2D 图像解码器 VAE（Ostris，推荐）",
+      "repo": "ostris/ostris_h3_image_vae",
+      "precision": "fp16",
+      "arch": "all",
+      "size_bytes": 1110000000,
+      "files": [
+        {
+          "remote": "ostris_h3_image_vae_fp16.safetensors",
+          "target": "vae/ostris_h3_image_vae_fp16.safetensors"
+        }
+      ],
+      "requires": [],
+      "supports_audio": false,
+      "verified": false,
+      "note": "Tela 文档写明 1.11 GB 且是静帧默认首选，官方使用 --image-vae auto 自动选它。",
+      "docs_url": "https://github.com/sfumato-ai/tela/blob/main/README.md"
+    },
+    {
+      "id": "h3-image-vae-official",
+      "role": "image_vae",
+      "label": "2D 图像解码器 VAE（MiniMax 官方，回退）",
+      "repo": "Comfy-Org/MiniMax-H3-Image",
+      "precision": "fp16",
+      "arch": "all",
+      "size_bytes": 1110000000,
+      "files": [
+        {
+          "remote": "vae/minimax_h3_image_vae_fp16.safetensors",
+          "target": "vae/minimax_h3_image_vae_fp16.safetensors"
+        }
+      ],
+      "requires": [],
+      "supports_audio": false,
+      "verified": false,
+      "note": "Ostris 版缺失时的自动回退项。",
+      "docs_url": "https://github.com/sfumato-ai/tela/blob/main/docs/cli.md"
+    },
+    {
+      "id": "pi-h3-4step-dwd",
+      "role": "dwd_adapter",
+      "label": "pi-H3 1.5 四步 DWD 适配器（免视频 VAE）",
+      "repo": "Lakonik/pi-H3",
+      "precision": "int8",
+      "arch": "all",
+      "size_bytes": 1956000000,
+      "files": [
+        {
+          "remote": "pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors",
+          "target": "loras/pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors"
+        }
+      ],
+      "requires": [],
+      "supports_audio": false,
+      "verified": false,
+      "note": "配合 FL2VA 使用，自带解码头，可完全不装视频 VAE；这是唯一允许缺视频解码器的路径。",
+      "docs_url": "https://github.com/sfumato-ai/tela/blob/main/README.md"
+    },
+    {
+      "id": "h3-turbo-8step-lora",
+      "role": "lora",
+      "label": "LightX2V Turbo 8 步 LoRA",
+      "repo": "Comfy-Org/MiniMax-H3",
+      "precision": "bf16",
+      "arch": "all",
+      "size_bytes": 1956193000,
+      "files": [
+        {
+          "remote": "loras/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+          "target": "loras/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors"
+        }
+      ],
+      "requires": [],
+      "supports_audio": false,
+      "verified": true,
+      "note": "官方默认栈里的 8 步加速 LoRA，配合 FL2VA 使用。",
+      "docs_url": "https://hf-mirror.com/Comfy-Org/MiniMax-H3"
+    },
+    {
+      "id": "h3-pika-ref2va-lora",
+      "role": "lora",
+      "label": "Pika H3 Flex 6 步 Ref2VA LoRA",
+      "repo": "Comfy-Org/MiniMax-H3",
+      "precision": "bf16",
+      "arch": "all",
+      "size_bytes": 1956172304,
+      "files": [
+        {
+          "remote": "loras/pika_h3_flex_ref2va_v1_bf16.safetensors",
+          "target": "loras/pika_h3_flex_ref2va_v1_bf16.safetensors"
+        }
+      ],
+      "requires": [],
+      "supports_audio": false,
+      "verified": true,
+      "note": "Ref2VA 的 6 步蒸馏 LoRA；Tela 的 default 预设会用到它。",
+      "docs_url": "https://hf-mirror.com/Comfy-Org/MiniMax-H3"
+    },
+    {
+      "id": "h3-anyflow-ref2va-lora",
+      "role": "lora",
+      "label": "AnyFlow 2.0 四步 Ref2VA LoRA（Apache-2.0）",
+      "repo": "sfumato-ai/AnyFlow2-H3-safetensors",
+      "precision": "bf16",
+      "arch": "all",
+      "size_bytes": 1956000000,
+      "files": [
+        {
+          "remote": "anyflow2_h3_ref2va_33b_4step_bf16.safetensors",
+          "target": "loras/anyflow2_h3_ref2va_33b_4step_bf16.safetensors"
+        }
+      ],
+      "requires": [],
+      "supports_audio": false,
+      "verified": false,
+      "note": "Apache-2.0 的 4 步曲线，配合 --preset anyflow2-ref2va。",
+      "docs_url": "https://hf-mirror.com/sfumato-ai/AnyFlow2-H3-safetensors"
+    }
+  ]
+}

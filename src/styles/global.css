@@ -1,0 +1,216 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./reset.css";
+
+/**
+ * Tailwind v4 主题映射：把设计令牌暴露为工具类（bg-fd-panel、text-fd-muted 等）。
+ * 值一律引用 tokens.css 中的变量，保证 Tailwind 与原生 CSS 使用同一事实源。
+ */
+@theme {
+  --color-fd-app: var(--fd-bg-app);
+  --color-fd-sidebar: var(--fd-bg-sidebar);
+  --color-fd-panel: var(--fd-bg-panel);
+  --color-fd-surface: var(--fd-bg-surface);
+  --color-fd-elevated: var(--fd-bg-elevated);
+  --color-fd-border: var(--fd-border);
+  --color-fd-border-strong: var(--fd-border-strong);
+  --color-fd-text: var(--fd-text-primary);
+  --color-fd-muted: var(--fd-text-secondary);
+  --color-fd-faint: var(--fd-text-muted);
+  --color-fd-brand: var(--fd-brand);
+  --color-fd-brand-hover: var(--fd-brand-hover);
+  --color-fd-success: var(--fd-success);
+  --color-fd-warning: var(--fd-warning);
+  --color-fd-danger: var(--fd-danger);
+  --color-fd-info: var(--fd-info);
+
+  --font-ui: var(--fd-font-ui);
+  --font-mono: var(--fd-font-mono);
+
+  --radius-control: var(--fd-radius-control);
+  --radius-panel: var(--fd-radius-panel);
+}
+
+/* ---------- 全局排版基类 ---------- */
+.fd-page-title {
+  font-size: var(--fd-text-title);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--fd-text-primary);
+}
+
+.fd-section-title {
+  font-size: var(--fd-text-section);
+  font-weight: 600;
+  color: var(--fd-text-primary);
+}
+
+.fd-text-aux {
+  font-size: var(--fd-text-aux);
+  color: var(--fd-text-secondary);
+}
+
+.fd-text-micro {
+  font-size: var(--fd-text-micro);
+  font-weight: 500;
+  color: var(--fd-text-muted);
+}
+
+.fd-mono {
+  font-family: var(--fd-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 通用容器 ---------- */
+.fd-panel {
+  background-color: var(--fd-bg-panel);
+  border: 1px solid var(--fd-border);
+  border-radius: var(--fd-radius-panel);
+}
+
+.fd-view {
+  padding: var(--fd-space-6);
+  overflow-y: auto;
+  height: 100%;
+}
+
+/*
+ * 页面根容器常常同时是纵向 flex 栈（.fd-view 自身或内部 .xxx 容器）。
+ * flex 子项默认 flex-shrink:1 会被压扁而不是产生滚动，导致面板内容被裁切，
+ * 因此统一禁止页面级子项收缩，滚动交给 .fd-view 完成。
+ */
+.fd-view > * {
+  flex-shrink: 0;
+}
+
+/* ---------- 表格（统一密度与分隔线） ---------- */
+.fd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fd-text-aux);
+}
+
+.fd-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  text-align: left;
+  font-size: var(--fd-text-micro);
+  font-weight: 500;
+  color: var(--fd-text-muted);
+  padding: var(--fd-space-2) var(--fd-space-3);
+  background-color: var(--fd-bg-panel);
+  border-bottom: 1px solid var(--fd-border);
+  white-space: nowrap;
+}
+
+.fd-table td {
+  padding: var(--fd-space-3);
+  border-bottom: 1px solid var(--fd-border);
+  color: var(--fd-text-secondary);
+  vertical-align: middle;
+}
+
+.fd-table tbody tr:hover td {
+  background-color: var(--fd-bg-surface);
+}
+
+.fd-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.fd-table__primary {
+  color: var(--fd-text-primary);
+  font-weight: 500;
+}
+
+/* ---------- 工具条 ---------- */
+.fd-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--fd-space-2);
+  flex-wrap: wrap;
+}
+
+/* ---------- 键盘键位 ---------- */
+.fd-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 var(--fd-space-1);
+  border-radius: var(--fd-radius-sm);
+  border: 1px solid var(--fd-border-strong);
+  background-color: var(--fd-bg-surface);
+  color: var(--fd-text-secondary);
+  font-family: var(--fd-font-mono);
+  font-size: var(--fd-text-micro);
+  line-height: 1;
+}
+
+/* ---------- 表单说明 ---------- */
+.fd-hint {
+  font-size: var(--fd-text-micro);
+  color: var(--fd-text-muted);
+  line-height: 1.6;
+}
+
+/* ---------- 文本输入（设置页等零散输入框统一走这里，禁止页面自造） ---------- */
+.fd-input {
+  width: 100%;
+  height: var(--fd-control-md);
+  padding: 0 var(--fd-space-3);
+  border-radius: var(--fd-radius-control);
+  border: 1px solid var(--fd-border);
+  background-color: var(--fd-bg-app);
+  color: var(--fd-text-primary);
+  font-size: var(--fd-text-aux);
+  transition: border-color var(--fd-motion-fast) var(--fd-ease-out);
+}
+
+.fd-input::placeholder {
+  color: var(--fd-text-muted);
+}
+
+.fd-input:focus {
+  outline: none;
+  border-color: var(--fd-brand);
+}
+
+.fd-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- 滚动容器 ---------- */
+.fd-scroll {
+  overflow: auto;
+  min-height: 0;
+}
+
+.fd-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.fd-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--fd-border-strong);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+.fd-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--fd-text-muted);
+}
+
+.fd-scroll::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+/* ---------- 减少动效 ---------- */
+html[data-motion="reduced"] * {
+  transition-duration: 1ms !important;
+  animation-duration: 1ms !important;
+}

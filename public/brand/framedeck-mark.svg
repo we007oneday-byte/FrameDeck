@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="title desc">
+  <title id="title">FrameDeck 帧导台标志</title>
+  <desc id="desc">由三张错位画框与 D 形播放符号组成的品牌标志。</desc>
+  <defs>
+    <linearGradient id="fd-gradient" x1="14" y1="52" x2="52" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#718BFF"/>
+      <stop offset="1" stop-color="#9A6BFF"/>
+    </linearGradient>
+    <filter id="fd-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+    <mask id="fd-play">
+      <rect width="64" height="64" fill="#fff"/>
+      <path d="M31.5 23.6c0-1.1 1.2-1.8 2.2-1.2l10.7 6.9c.9.6.9 1.9 0 2.5l-10.7 6.9c-1 .6-2.2-.1-2.2-1.2z" fill="#000"/>
+    </mask>
+  </defs>
+
+  <rect width="64" height="64" rx="14" fill="#0B0E14"/>
+
+  <!-- 背后两张错位画框 -->
+  <g opacity=".42" transform="rotate(-13 28 32)">
+    <rect x="7.5" y="13.5" width="35" height="38" rx="9" fill="none" stroke="url(#fd-gradient)" stroke-width="1.6"/>
+  </g>
+  <g opacity=".68" transform="rotate(-6 30 32)">
+    <rect x="13" y="11.5" width="36" height="40" rx="9" fill="none" stroke="url(#fd-gradient)" stroke-width="1.8"/>
+  </g>
+
+  <!-- 前端 D 形画框 + 播放符号 -->
+  <g>
+    <path d="M27 10.5h10.4C49 10.5 56.5 18.1 56.5 30S49 49.5 37.4 49.5H27c-1.2 0-2.1-.9-2.1-2.1V12.6c0-1.2.9-2.1 2.1-2.1Z" fill="url(#fd-gradient)" mask="url(#fd-play)"/>
+    <path d="M27 10.5h10.4C49 10.5 56.5 18.1 56.5 30S49 49.5 37.4 49.5H27c-1.2 0-2.1-.9-2.1-2.1V12.6c0-1.2.9-2.1 2.1-2.1Z" fill="none" stroke="#B9C6FF" stroke-opacity=".35" stroke-width=".8"/>
+  </g>
+
+  <!-- 底层时间线/托盘 -->
+  <path d="M15 54.2c9.2 2.8 22.9 2.5 33.6-1.6" fill="none" stroke="url(#fd-gradient)" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M15 54.2c9.2 2.8 22.9 2.5 33.6-1.6" fill="none" stroke="#B9C6FF" stroke-opacity=".22" stroke-width="1" stroke-linecap="round"/>
+</svg>
